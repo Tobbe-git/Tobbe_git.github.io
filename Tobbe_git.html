@@ -1,0 +1,1352 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#171914">
+        <meta name="application-name" content="Project Zomboid Skillbooks Tracker">
+        <meta name="robots" content="index, follow">
+        <link rel="canonical" href="https://pz-books.com/">
+        <link rel="icon" type="image/png" href="/assets/bookcase.png">
+        <link rel="apple-touch-icon" href="/assets/bookcase.png">
+        <meta name="description" content="Track all 120 Project Zomboid Build 42 skill books by skill and volume. Progress is saved locally and can be imported or exported.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Project Zomboid Skillbooks Tracker">
+        <meta property="og:title" content="Project Zomboid Skillbooks Tracker">
+        <meta property="og:description" content="Track all 120 Project Zomboid Build 42 skill books by skill and volume.">
+        <meta property="og:url" content="https://pz-books.com/">
+        <meta property="og:image" content="https://pz-books.com/assets/bookcase.png">
+        <meta property="og:image:alt" content="Project Zomboid bookcase">
+        <meta name="twitter:card" content="summary">
+        <title>Project Zomboid Skillbooks Tracker</title>
+        <script type="module" crossorigin="" src="/assets/index-CK0zntUM.js"></script>
+        <link rel="stylesheet" crossorigin="" href="/assets/index-web.css">
+        <style>:is([id*='google_ads_iframe'],[id*='taboola-'],.taboolaHeight,.taboola-placeholder,#top-ad,#credential_picker_container,#credentials-picker-container,#credential_picker_iframe,#onetap_google_intermediate_iframe,[id*='google-one-tap-iframe'],#google-one-tap-popup-container,.google-one-tap__module,.google-one-tap-modal-div,.adthrive-auto-injected-player-container,.adthrive[id^="cls-video-container"]:has(.adthrive-auto-injected-player-container),#amp_floatingAdDiv,#ez-content-blocker-container) {display:none!important;min-height:0!important;height:0!important;}</style>
+    </head>
+  <body>
+    <div class="min-h-screen overflow-x-hidden">
+        <header class="site-header">
+            <div class="header-grid page-shell">
+                <div class="brand-block">
+                    <div class="brand-mark" aria-hidden="true">
+                        <img src="/assets/bookcase.png" alt="">
+                    </div>
+                    <div>
+                        <h1>Skillbook Tracker</h1>
+                    </div>
+                </div>
+                <div class="header-actions" aria-label="Ledger actions">
+                    <input class="sr-only" type="file" accept="application/json,.json">
+                    <button data-slot="button" data-variant="outline" data-size="sm" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-8 rounded-md gap-1.5 px-3 has-[&gt;svg]:px-2.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-up-icon lucide-file-up">
+                            <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+                            <path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M12 12v6"></path>
+                            <path d="m15 15-3-3-3 3"></path>
+                        </svg>
+                        " Load "
+                    </button>
+                    <button data-slot="button" data-variant="outline" data-size="sm" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-8 rounded-md gap-1.5 px-3 has-[&gt;svg]:px-2.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download-icon lucide-download">
+                            <path d="M12 15V3"></path>
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <path d="m7 10 5 5 5-5"></path>
+                        </svg>
+                        " Export "
+                    </button>
+                    <button data-slot="button" data-variant="outline" data-size="sm" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-8 rounded-md gap-1.5 px-3 has-[&gt;svg]:px-2.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-icon lucide-clipboard">
+                            <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        </svg>
+                        " Copy text "
+                    </button>
+                    <button data-slot="button" data-variant="ghost" data-size="icon-sm" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 size-8 reset-button" aria-label="Clear ledger">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw-icon lucide-rotate-ccw">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main class="page-shell main-content">
+            <div class="content-stack">
+                <section class="status-panel" aria-labelledby="collection-status">
+                    <div class="status-copy">
+                        <p class="eyebrow">Collection status</p>
+                        <div class="status-heading">
+                            <h2 id="collection-status">
+                                "0 "
+                                <span>/ 120 books found</span>
+                            </h2>
+                            <strong>0%</strong>
+                        </div>
+                        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" aria-label="Collection completion" role="progressbar" data-state="loading" data-value="0" data-max="100" data-slot="progress" class="bg-primary/20 relative h-2 w-full overflow-hidden rounded-full">
+                            <div data-state="loading" data-value="0" data-max="100" data-slot="progress-indicator" class="bg-primary h-full w-full flex-1 transition-all" style="transform: translateX(-100%);"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <span>Complete sets</span>
+                        <strong>
+                            "0"
+                            <small>/24</small>
+                        </strong>
+                    </div>
+                </section>
+                <section class="ledger-card" aria-labelledby="ledger-title">
+                    <div class="ledger-toolbar">
+                        <h2 id="ledger-title">Books</h2>
+                        <div class="toolbar-controls">
+                            <div class="layout-select">
+                                <select aria-label="Layout preset">
+                                    <option value="skills">Skill Groups</option>
+                                    <option value="alphabetical-one">A-Z 1 Column</option>
+                                    <option value="alphabetical-two">A-Z 2 Column</option>
+                                </select>
+                            </div>
+                            <div class="filter-tabs" role="group" aria-label="Filter books">
+                                <button type="button" class="active" aria-pressed="true">all</button>
+                                <button type="button" class="" aria-pressed="false">missing</button>
+                                <button type="button" class="" aria-pressed="false">complete</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <div class="table-layout table-layout--skills">
+                            <table class="book-table">
+                                <caption class="sr-only">Books grouped by Skills Menu category</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Skill / subject</th>
+                                        <th scope="col">I</th>
+                                        <th scope="col">II</th>
+                                        <th scope="col">III</th>
+                                        <th scope="col">IV</th>
+                                        <th scope="col">V</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="group-row">
+                                        <th colspan="6" scope="rowgroup">
+                                            <button type="button" aria-expanded="true">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down">
+                                                    <path d="m6 9 6 6 6-6"></path>
+                                                </svg>
+                                                <span>Combat - Firearms</span>
+                                            </button>
+                                        </th>
+                                    </tr>
+                                    <tr class="book-row">
+                                        <th scope="row">
+                                            <a class="book-name" href="https://pzwiki.net/wiki/Aiming" target="_blank" rel="noreferrer">
+                                                <img src="/assets/book-aiming.png" alt=""> Aiming
+                                            </a>
+                                        </th>
+                                        <td>
+                                            <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Aiming volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                    <!---->
+                                                </button>
+                                                <!--v-if-->
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Aiming volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                    <!---->
+                                                </button>
+                                                <!--v-if-->
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Aiming volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                    <!---->
+                                                </button>
+                                                <!--v-if-->
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Aiming volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                    <!---->
+                                                </button>
+                                                <!--v-if-->
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Aiming volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                    <!---->
+                                                </button>
+                                                <!--v-if-->
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="book-row">
+                                        <th scope="row">
+                                            <a class="book-name" href="https://pzwiki.net/wiki/Reloading" target="_blank" rel="noreferrer">
+                                                <img src="/assets/book-reloading.png" alt="">
+                                                " Reloading"
+                                            </a>
+                                        </th>
+                                        <td>
+                                            <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Reloading volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                    <!---->
+                                                </button>
+                                                <!--v-if-->
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Reloading volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                    <!---->
+                                                </button>
+                                                <!--v-if-->
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Reloading volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                    <!---->
+                                                </button>
+                                                <!--v-if-->
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Reloading volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                    <!---->
+                                                </button>
+                                                <!--v-if-->
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Reloading volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                    <!---->
+                                                </button>
+                                                <!--v-if-->
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody>
+                                    <tr class="group-row">
+                                        <th colspan="6" scope="rowgroup">
+                                            <button type="button" aria-expanded="true">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down">
+                                                    <path d="m6 9 6 6 6-6"></path>
+                                                </svg>
+                                                <span>Combat - Melee</span>
+                                                </button>
+                                            </th>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Long_Blade" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-long-blade.png" alt="">
+                                                    " Long Blade"
+                                                </a>
+                                            </th>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Long Blade volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Long Blade volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Long Blade volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Long Blade volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Long Blade volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Maintenance"
+                                                </a>
+                                            </th>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Maintenance volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Maintenance volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Maintenance volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Maintenance volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Maintenance volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody>
+                                        <tr class="group-row">
+                                            <th colspan="6" scope="rowgroup">
+                                                <button type="button" aria-expanded="true">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down">
+                                                        <path d="m6 9 6 6 6-6"></path>
+                                                    </svg>
+                                                    <span>Crafting</span>
+                                                </button>
+                                            </th>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Blacksmithing"
+                                                </a>
+                                            </th>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Blacksmithing volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Blacksmithing volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Blacksmithing volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Blacksmithing volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Blacksmithing volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>  
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Carpentry"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Carpentry volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Carpentry volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Carpentry volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Carpentry volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Carpentry volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Carving"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Carving volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Carving volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Carving volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Carving volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Carving volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Cooking"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Cooking volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Cooking volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Cooking volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Cooking volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Cooking volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Electrical"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Electrical volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Electrical volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Electrical volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Electrical volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Electrical volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Glassmaking"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Glassmaking volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Glassmaking volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Glassmakingvolume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Glassmaking volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Glassmaking volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Knapping"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Knapping volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Knapping volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Knapping volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Knapping volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Knapping volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Masonry"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Masonry volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Masonry volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Masonry volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Masonry volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Masonry volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Mechanics"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Mechanics volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Mechanics volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Mechanics volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Mechanics volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Mechanics volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Pottery"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Pottery volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Pottery volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Pottery volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Potteryvolume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Pottery volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Tailoring"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Tailoring volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Tailoring volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Tailoring volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Tailoring volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Tailoring volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Welding"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Welding volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Welding volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Welding volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Welding volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Welding volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody>
+                                        <tr class="group-row">
+                                            <th colspan="6" scope="rowgroup">
+                                                <button type="button" aria-expanded="true">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down">
+                                                        <path d="m6 9 6 6 6-6"></path>
+                                                    </svg>
+                                                    <span>Farming</span>
+                                                </button>
+                                            </th>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Agriculture"
+                                                </a>
+                                            </th>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Agriculture volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Agriculture volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Agriculture volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Agriculturevolume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Agriculture volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>  
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Animal Care"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Animal Care volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Animal Care volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Animal Care volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Animal Care volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Animal Care volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Butchering"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Butchering volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Butchering volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Butchering volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Butchering volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Butchering volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody>
+                                        <tr class="group-row">
+                                            <th colspan="6" scope="rowgroup">
+                                                <button type="button" aria-expanded="true">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down">
+                                                        <path d="m6 9 6 6 6-6"></path>
+                                                    </svg>
+                                                    <span>Survival</span>
+                                                </button>
+                                            </th>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " First Aid"
+                                                </a>
+                                            </th>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="First Aid volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="First Aid volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="First Aid volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="First Aid volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="First Aid volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>  
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Fishing"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Fishing volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Fishing volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Fishing volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Fishing volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Fishing volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Foraging"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Foraging volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Foraging volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Foraging volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Foraging volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Foraging volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Tracking"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Tracking volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Tracking volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Tracking volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Tracking volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Tracking volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="book-row">
+                                            <th scope="row">
+                                                <a class="book-name" href="https://pzwiki.net/wiki/Maintenance" target="_blank" rel="noreferrer">
+                                                    <img src="/assets/book-maintenance.png" alt="">
+                                                    " Trapping"
+                                                </a>
+                                            </th>
+                                          <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Trapping volume I" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Trapping volume II" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Trapping volume III" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Trapping volume IV" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div data-slot="tooltip-trigger" data-state="closed" data-grace-area-trigger="" class="check-target">
+                                                    <button data-slot="checkbox" class="peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Trapping volume V" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+                                                        <!---->
+                                                    </button>
+                                                    <!--v-if-->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <!---->
+                        </div>
+                    </section>
+                </div>
+            </main>
+        <!---->
+        </div>   
+    <noscript>
+      <h1>Project Zomboid Skillbooks Tracker</h1>
+      <p>Track all 120 Build 42 skill books by skill and volume.</p>
+    </noscript>
+  
+
